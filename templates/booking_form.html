@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Book {{ room.name }}{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h4 mb-3">Book: {{ room.name }}</h1>
+                <p class="text-muted">${{ '%.2f'|format(room.price) }} per night · Sleeps {{ room.capacity }}</p>
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    <div class="row g-3">
+                        <div class="col-md-6">{{ form.name.label(class="form-label") }} {{ form.name(class="form-control") }}</div>
+                        <div class="col-md-6">{{ form.phone.label(class="form-label") }} {{ form.phone(class="form-control") }}</div>
+                        <div class="col-md-6">{{ form.email.label(class="form-label") }} {{ form.email(class="form-control") }}</div>
+                        <div class="col-md-3">{{ form.check_in.label(class="form-label") }} {{ form.check_in(class="form-control", min=today) }}</div>
+                        <div class="col-md-3">{{ form.duration_hours.label(class="form-label") }} {{ form.duration_hours(class="form-select") }}</div>
+                        <div class="col-md-6">{{ form.payment_method.label(class="form-label") }} {{ form.payment_method(class="form-select") }}</div>
+                    </div>
+                    <div class="mt-4 d-flex gap-2">
+                        <a href="{{ url_for('room_detail', room_id=room.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

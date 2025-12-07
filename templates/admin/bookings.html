@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4">Bookings</h1>
+        <p class="text-muted mb-0">Review and manage guest bookings.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a class="btn btn-danger btn-sm" href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</div>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>ID</th><th>Room</th><th>Guest</th><th>Check-in</th><th>Duration (hrs)</th><th>Payment</th><th>Status</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.room.name }}</td>
+            <td>{{ booking.name }}</td>
+            <td>{{ booking.check_in.strftime('%Y-%m-%d') }}</td>
+            <td>{{ booking.duration_hours }}</td>
+            <td>{{ booking.payment_method }} — {{ booking.payment_status }}</td>
+            <td><span class="badge {% if booking.status == 'Pending' %}bg-warning text-dark{% elif booking.status == 'Approved' %}bg-success{% elif booking.status == 'Completed' %}bg-primary{% else %}bg-secondary{% endif %}">{{ booking.status }}</span></td>
+            <td class="text-end"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin_booking_detail', booking_id=booking.id) }}">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted">No bookings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

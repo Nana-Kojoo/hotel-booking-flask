@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4">Dashboard</h1>
+        <p class="text-muted mb-0">Quick stats for your property.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin_rooms') }}">Rooms</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin_bookings') }}">Bookings</a>
+        <a class="btn btn-danger btn-sm" href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 stat-card">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Total Rooms</p>
+                <h3 class="mb-0">{{ total_rooms }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 stat-card">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Available</p>
+                <h3 class="mb-0 text-success">{{ available_rooms }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 stat-card">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Bookings</p>
+                <h3 class="mb-0">{{ total_bookings }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 stat-card">
+            <div class="card-body">
+                <p class="text-muted small mb-1">Pending</p>
+                <h3 class="mb-0 text-warning">{{ pending_bookings }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

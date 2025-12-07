@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h5 mb-3">Payment</h1>
+                <p class="mb-1"><strong>Room:</strong> {{ room.name }}</p>
+                <p class="mb-1"><strong>Duration:</strong> {{ booking.duration_hours }} hours ({{ blocks }} x 24 hrs)</p>
+                <p class="mb-1"><strong>Amount:</strong> ${{ '%.2f'|format(total_amount) }}</p>
+                <hr>
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">{{ form.payer_phone.label(class="form-label") }} {{ form.payer_phone(class="form-control") }}</div>
+                    {{ form.submit(class="btn btn-primary") }}
+                    <a class="btn btn-outline-secondary ms-2" href="{{ url_for('rooms') }}">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

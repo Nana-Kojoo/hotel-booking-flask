@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}Booking Confirmed{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="alert alert-success shadow-sm">
+            <h4 class="alert-heading">Booking submitted!</h4>
+            <p>Thank you, {{ booking.name }}. Your booking for <strong>{{ room.name }}</strong> has been received.</p>
+            <hr>
+            <p class="mb-0">Check-in: {{ booking.check_in.strftime('%Y-%m-%d') }} | Check-out: {{ booking.check_out.strftime('%Y-%m-%d') }} ({{ duration_hours }} hours)</p>
+            <p class="mb-0">Total: ${{ '%.2f'|format(total_amount) }} ({{ blocks }} x 24 hrs)</p>
+            <p class="mb-0">Payment: {{ booking.payment_method }} — {{ booking.payment_status }}{% if booking.payment_reference %} (Ref: {{ booking.payment_reference }}){% endif %}</p>
+            <p class="mb-0">Status: {{ booking.status }}</p>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('rooms') }}">Back to rooms</a>
+    </div>
+</div>
+{% endblock %}

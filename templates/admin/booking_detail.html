@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block title %}Booking #{{ booking.id }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4">Booking #{{ booking.id }}</h1>
+        <p class="text-muted mb-0">{{ booking.room.name }} · {{ booking.check_in.strftime('%Y-%m-%d') }} → {{ booking.check_out.strftime('%Y-%m-%d') }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('admin_bookings') }}">Back</a>
+        <a class="btn btn-danger btn-sm" href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Guest</h5>
+                <p class="mb-1"><strong>{{ booking.name }}</strong></p>
+                <p class="mb-1">Email: {{ booking.email }}</p>
+                <p class="mb-1">Phone: {{ booking.phone }}</p>
+                <p class="mb-1">Duration: {{ booking.duration_hours }} hours</p>
+                <p class="mb-1">Check-in: {{ booking.check_in.strftime('%Y-%m-%d') }} | Check-out: {{ booking.check_out.strftime('%Y-%m-%d') }}</p>
+                <hr>
+                <p class="mb-1"><strong>Payment:</strong> {{ booking.payment_method }} — {{ booking.payment_status }}</p>
+                {% if booking.payment_reference %}<p class="mb-1">Ref: {{ booking.payment_reference }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5>Status</h5>
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">{{ form.status.label(class="form-label") }} {{ form.status(class="form-select") }}</div>
+                    {{ form.submit(class="btn btn-primary") }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
